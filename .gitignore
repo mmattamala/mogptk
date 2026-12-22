@@ -15,3 +15,7 @@ tests/
 *.fls
 *.log
 *.venv/
+.vscode/
+# pixi environments
+.pixi/*
+!.pixi/config.toml

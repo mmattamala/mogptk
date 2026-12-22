@@ -1,6 +1,9 @@
 """
 .. include:: ./documentation.md
 """
+
+__version__ = "v0.5.4"
+
 from .gpr.config import *
 from .gpr.model import CholeskyException
 from .util import *

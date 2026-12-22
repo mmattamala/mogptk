@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mogptk"
+dynamic = ["version"]
+description = "Multi-Output Gaussian Process ToolKit"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.6"
+authors = [
+    { name = "Taco de Wolff", email = "tacodewolff@gmail.com" },
+    { name = "Alejandro Cuevas" },
+    { name = "Felipe Tobar" },
+]
+keywords = [
+    "GP",
+    "Gaussian Process",
+    "MOGP",
+    "MOSM",
+    "Multi-Output",
+    "Parra",
+    "Tobar",
+]
+dependencies = [
+    "ipython",
+    "matplotlib>=3.3",
+    "numpy>=1.10",
+    "pandas",
+    "python-dateutil",
+    "scipy>=1.7",
+    "torch>=1.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/GAMES-UChile/mogptk"
+
+[tool.hatch.version]
+path = "mogptk/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/mogptk",
+]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[tool.pixi.dependencies]
+python = ">=3.5,<3.12"
+ipykernel = "*"
+
+[tool.pixi.pypi-dependencies]
+mogptk = { path = ".", editable = true }
+
+[tool.pixi.tasks]

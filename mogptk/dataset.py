@@ -686,7 +686,7 @@ class DataSet:
         for channel in range(self.get_output_dims()):
             self.channels[channel].plot(pred=pred, ax=axes[channel,0], transformed=transformed)
             l = axes[channel,0].get_legend()
-            for text, handle in zip(l.texts, l.legendHandles):
+            for text, handle in zip(l.texts, l.legend_handles):
                 if text.get_text() == "Observations":
                     handle = plt.Line2D([0], [0], ls='', color='r', marker='.', ms=10, label='Observations')
                 legends[text.get_text()] = handle

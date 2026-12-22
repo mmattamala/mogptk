@@ -4,6 +4,9 @@ class Config:
     dtype = torch.float64
     if torch.cuda.is_available():
         device = torch.device('cuda', torch.cuda.current_device())
+    elif torch.backends.mps.is_available():
+        device = torch.device('mps')
+        dtype = torch.float32
     else:
         device = torch.device('cpu')
     positive_minimum = 1e-8
@@ -28,6 +31,9 @@ def use_double_precision():
     Use double precision (float64) for all tensors. This is the recommended precision for numerical stability, but can be significantly slower.
     """
     config.dtype = torch.float64
+
+    if config.device is torch.device("mps"):
+        config.dtype = torch.float32
 
 def use_cpu(n=None):
     """
